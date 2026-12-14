@@ -1,16 +1,22 @@
-# TopicTrail 0.1.0-rc.1
+# TopicTrail 0.1.0
 
-Local evaluation build by [Vasyl Skliarov](https://github.com/vasylskliarov) · [Development contact](mailto:skliarov.dev@gmail.com) · [Apache-2.0](../LICENSE)
+Prepared for review by [Vasyl Skliarov](https://github.com/vasylskliarov) · [Development contact](mailto:skliarov.dev@gmail.com) · [Apache-2.0](../LICENSE)
 
-This candidate has no published binaries. Use the [first-run guide](GETTING_STARTED.md) with the local files. The design requires no installer or administrator privileges where the organization permits execution. Platform acceptance is still open.
+Version 0.1.0 is under review. No binaries have been published for this version. Use the [first-run guide](GETTING_STARTED.md) with the local files. The design requires no installer or administrator privileges where the organization permits execution. Platform acceptance is still open.
 
-## What ran locally
+## Evidence by version
+
+[GitHub Actions run 49243366630](https://github.com/vasylskliarov/topictrail/actions/runs/49243366630) passed all six jobs for the release candidate in [PR #1](https://github.com/vasylskliarov/topictrail/pull/1) at `557b5f5`. The native jobs launched the packaged demo on Windows Server 2025 x64, macOS 15 ARM64 and Intel, and Ubuntu 24.04 ARM64 and x64. The Windows runner used its normal account.
+
+The new 0.1.0 ZIPs have different bytes and checksums. Local verification covered all archive names and hashes and the extracted Apple silicon demo in Chrome. Repeat hosted CI on the final revision before distributing it. The Kafka, scale and desktop observations below describe the earlier candidate. No production workloads or OpenShift deployments were tested.
+
+## Local platform checks during candidate preparation
 
 | Archive target | Executed checks | Pending |
 | --- | --- | --- |
 | Windows x64 | ZIP, build metadata, embedded `asInvoker` manifest and digest inspected | Actual Windows 11 Standard User launch, browser and shutdown |
 | macOS Apple silicon | Extracted file on a macOS 27.3 development Mac, native Chrome demo and disposable Kafka tests, denied loopback bind | Clean Mac with a standard account and normal download controls |
-| macOS Intel | Extracted Intel file under Rosetta on the same Mac, Chrome demo and shutdown | Native Intel Mac |
+| macOS Intel | Extracted Intel file under Rosetta on the same Mac, Chrome demo and shutdown | Clean Intel Mac |
 | Linux ARM64 | Extracted file in an isolated Linux container running as UID 65534 | Clean native desktop and browser |
 | Linux x64 | Same container check with x64 translation on an ARM64 host | Native x64 desktop and browser |
 
@@ -61,7 +67,7 @@ Use the [development prerequisites](../README.md#build-from-source). Run from a 
 make check
 make scale
 make verify-package
-cd bin/0.1.0-rc.1
+cd bin/0.1.0
 shasum -a 256 -c SHA256SUMS
 ```
 
@@ -69,16 +75,24 @@ On Linux use `sha256sum -c SHA256SUMS`. For the optional container tests run `ma
 
 Each ZIP contains a single executable with the UI, license and [third-party notices](../THIRD_PARTY_NOTICES.txt) embedded. Use `--version` and `--licenses` to inspect it. The build disables CGO and VCS stamping, trims paths, clears the build ID and normalizes ZIP metadata. Two local builds produced matching SHA-256 lists. Cross-host reproducibility remains unverified. The Windows PE resource tree contains the expected application manifest (RT_MANIFEST, ID 1) and its static import table listed only kernel32.dll. Windows has no publisher signature. macOS has no Developer ID signature or notarization. A checksum verifies integrity against a trusted reference and does not establish authorship on its own.
 
-The [CI workflow](../.github/workflows/check.yml) builds on Ubuntu and passes the verified ZIPs through a one-day workflow artifact to Windows Server x64, both macOS CPUs and both Linux CPUs. Each native job checks SHA-256 and version, starts the matching executable, requests embedded UI files and checks the demo through loopback HTTP. All except Linux ARM64 also run Chrome. Windows runner process termination is test cleanup only. A hosted Windows job cannot establish Windows 11 Standard User, UAC, double-click or endpoint policy behavior. The workflow has read-only repository permissions and no release or deployment job. Hosted results remain outstanding.
+The [CI workflow](../.github/workflows/check.yml) builds on Ubuntu and passes the verified ZIPs through a one-day workflow artifact to Windows Server x64, both macOS CPUs and both Linux CPUs. Each native job checks SHA-256 and version, starts the matching executable, requests embedded UI files and checks the demo through loopback HTTP. All except Linux ARM64 also run Chrome. Windows runner process termination is test cleanup only. A hosted Windows job cannot establish Windows 11 Standard User, UAC, double-click or endpoint policy behavior. The workflow has read-only repository permissions and no release or deployment job. The run linked above covers the previous candidate only.
 
-For a local repeat on a matching computer use `python3 scripts/smoke.py bin/0.1.0-rc.1`. Add `--browser` with the Node test dependencies and Chrome installed. Use `make source` for a checksummed source ZIP containing the application, tests, project documentation, licenses and workflow. The build excludes generated JS, local caches, binaries, the separate website and launch drafts.
+For a local repeat on a matching computer use `python3 scripts/smoke.py bin/0.1.0`. Add `--browser` with the Node test dependencies and Chrome installed. Use `make source` for a checksummed source ZIP containing the application, tests, project documentation, licenses and workflow. The build excludes generated JS, local caches, binaries, the separate website and launch drafts.
+
+## Optional Windows Server check
+
+In **TopicTrail checks → Run workflow**, choose the reviewed revision and enable **standard_user**. The extra job is disabled on pushes, pull requests and ordinary manual runs. It requires a disposable GitHub-hosted Windows machine. Do not run its account setup script on a workstation.
+
+The runner creates a temporary local Users account with a random password held in memory. No repository secrets, administrator membership for the test account, policy changes or elevation prompts are requested. The probe verifies the expected SID, rejects administrator membership and checks that both the probe and the application have a non-elevated token with no linked token. It checks SHA-256, extracts the ZIP, runs the demo and verifies the embedded UI and partition results over loopback. The account is removed on exit. Setup or identity failures fail the optional job.
+
+This additional job has not run yet. Even a pass covers a server process with manual URL access only. Windows 11 desktop, SmartScreen, UAC, browser launch and interactive shutdown remain separate checks.
 
 ## Clean-machine acceptance
 
-Start with a fresh Windows 11 x64 VM, Standard User and existing browser. Use an approved user directory without a prior extraction. Obtain the candidate and a trusted copy of SHA256SUMS through an approved channel. In PowerShell, from the folder containing both files, run
+Start with a fresh Windows 11 x64 VM, Standard User and existing browser. Use an approved user directory without a prior extraction. Obtain the ZIP and a trusted copy of SHA256SUMS through an approved channel. In PowerShell, from the folder containing both files, run
 
 ```powershell
-$zip = "topictrail-0.1.0-rc.1-windows-amd64.zip"
+$zip = "topictrail-0.1.0-windows-amd64.zip"
 $line = Get-Content .\SHA256SUMS | Where-Object { $_.EndsWith("  $zip") }
 if (@($line).Count -ne 1) { throw "Missing or ambiguous checksum" }
 $expected = ($line -split '\s+')[0]
@@ -94,4 +108,4 @@ Set-Location .\TopicTrail
 4. Repeat the same checks on each clean desktop target under an unprivileged user. On Unix extract the matching ZIP and use `./topictrail`, `./topictrail --demo` and `./topictrail --demo --no-browser`. Record the OS build, CPU, browser, archive digest, outcome and any blocking policy.
 5. If SmartScreen, App Control, AppLocker or Gatekeeper blocks execution, stop and give IT the version, source and SHA-256. Keep protections enabled. Any signing or notarization requires approved credentials. Recompute checksums after signing and repeat acceptance on the final bytes.
 
-Before a public release, review dependency notices and the project-generated UI captures, run CI, verify the exact candidate on the target OS and obtain explicit owner approval.
+Before a public release, review dependency notices and the project-generated UI captures, run CI, verify the final ZIPs on their target systems and obtain explicit owner approval.

@@ -4,11 +4,11 @@ Created by [**Vasyl Skliarov**](https://github.com/vasylskliarov) · [LinkedIn](
 
 Find which Kafka consumer groups are linked to a topic, distinguish active assignments from historical commits, and inspect partition lag. TopicTrail serves a local browser interface from one Go executable. It reads metadata and offsets without joining groups, fetching message payloads or changing the cluster.
 
-**0.1.0-rc.1 is a local release candidate.** Use synthetic data or a disposable test broker. See [verification and platform limits](docs/RELEASE.md).
+**0.1.0 is under review.** Use synthetic data or a disposable test broker. See [verification and platform limits](docs/RELEASE.md).
 
 ## Run without developer tools
 
-[Choose the right ZIP, verify SHA-256 and open the app](docs/INSTALL.md). The local candidate includes a single executable. After extraction, use **Try demo** or launch with `--demo`. There is no public binary release yet.
+[Choose the right ZIP, verify SHA-256 and open the app](docs/INSTALL.md). Each platform ZIP contains a single executable. After extraction, use **Try demo** or launch with `--demo`. There is no public binary release yet.
 
 ## Try it offline
 
@@ -18,7 +18,7 @@ From a built checkout on the development Mac, run
 ./bin/topictrail --demo
 ```
 
-Open the printed loopback URL if the default browser does not open. Add `--no-browser` to skip automatic opening. Press Ctrl+C to stop. For an extracted candidate use `./topictrail --demo` from the extracted folder.
+Open the printed loopback URL if the default browser does not open. Add `--no-browser` to skip automatic opening. Press Ctrl+C to stop. For an extracted build use `./topictrail --demo` from the extracted folder.
 
 Search for `orders.created` and pick **billing-service**. Partition 3 has a lag of **8,420 offsets**. Partition 7 has an assignment but no commit. Switch to **warehouse-sync** for historical commits or **audit-export** for unknown membership. Select the linked name next to **Partition lag** to navigate in reverse.
 
@@ -49,11 +49,11 @@ make build
 | `make scale` | Test 5,000 topics and 20,000 groups in Chrome with a synthetic Kafka admin implementation |
 | `make fixture` | Start a disposable local Kafka broker, print CLI observations and wait for Enter |
 | `make integration` | Compare browser and Kafka CLI readings, inspect broker requests and test failures |
-| `make package` | Write five candidate ZIPs and SHA256SUMS under bin/0.1.0-rc.1/ |
+| `make package` | Write five ZIPs and SHA256SUMS under bin/0.1.0/ |
 | `make verify-package` | Inspect all archives and run the native archive through demo and integration tests |
 | `make capture` | Regenerate the demo screenshot and video with project-local Playwright FFmpeg |
 
-The browser checks use installed Chrome. Race detection needs a C toolchain. Packaging uses Python 3.9+. Kafka tests also require JDK 21, curl and tar. The [release checklist](docs/RELEASE.md) describes how to verify the candidate without publishing.
+The browser checks use installed Chrome. Race detection needs a C toolchain. Packaging uses Python 3.9+. Kafka tests also require JDK 21, curl and tar. The [release checklist](docs/RELEASE.md) describes how to verify the build without publishing.
 
 [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

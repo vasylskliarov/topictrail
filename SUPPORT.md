@@ -1,6 +1,6 @@
 # Help with TopicTrail
 
-Start with [running a ZIP](docs/INSTALL.md), [reading the results](docs/GETTING_STARTED.md#read-the-snapshot) and [permissions and troubleshooting](docs/GETTING_STARTED.md#permissions-and-troubleshooting). Check [tested environments](docs/RELEASE.md) for the limits of the current candidate.
+Start with [running a ZIP](docs/INSTALL.md), [reading the results](docs/GETTING_STARTED.md#read-the-snapshot) and [permissions and troubleshooting](docs/GETTING_STARTED.md#permissions-and-troubleshooting). Check [tested environments](docs/RELEASE.md) for the limits of the current build.
 
 For a reproducible bug or feature request, use the [project issue tracker](https://github.com/vasylskliarov/topictrail/issues). Include the output of `topictrail --version`, OS, architecture, browser version, steps on synthetic data, expected result and observed behavior. For a blocked executable, consult your IT team with the ZIP name, source and SHA-256.
 

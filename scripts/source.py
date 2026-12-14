@@ -16,6 +16,7 @@ docs/connect.png docs/limited.png docs/live.png docs/stale.png
 docs/scale-1280.png docs/scale-390.png docs/scale-partial-1280.png docs/scale-partial-390.png
 docs/topictrail.png docs/topictrail.webm
 scripts/package.py scripts/smoke.py scripts/source.py scripts/topictrail.exe.manifest scripts/verify.py
+scripts/windows-user.ps1 scripts/windows_token.py
 tests/browser.mjs tests/kafka/Fixture.java tests/kafka/run.py tests/launch.mjs tests/live.mjs
 tests/model.test.mjs tests/portable/main.go tests/portable/run.py tests/scale.mjs
 ui/app.ts ui/model.ts web/index.html web/mark.svg web/styles.css

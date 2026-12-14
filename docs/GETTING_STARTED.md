@@ -1,6 +1,6 @@
 # First run
 
-TopicTrail is a local, read-only Kafka explorer by [Vasyl Skliarov](https://github.com/vasylskliarov). This candidate is for evaluation on disposable test data. It has no installer, external web assets, account, or browser extension.
+TopicTrail is a local, read-only Kafka explorer by [Vasyl Skliarov](https://github.com/vasylskliarov). This build is for evaluation on disposable test data. It has no installer, external web assets, account, or browser extension.
 
 New to command-line tools? [Start with the ZIP instructions](INSTALL.md).
 
@@ -52,7 +52,7 @@ Choose the mode corresponding to the test listener. Plaintext accepts only loopb
 | SASL/PLAIN over TLS | TLS settings, username and password. |
 | SASL/SCRAM-SHA-256 or SHA-512 over TLS | TLS settings, username and password for that mechanism. |
 
-For a test CA, expand **Custom CA certificate** and paste its public PEM bundle. This replaces system roots for the session. Never paste private keys. Hostname verification remains on. Kerberos, OAuth and mutual TLS are outside this candidate.
+For a test CA, expand **Custom CA certificate** and paste its public PEM bundle. This replaces system roots for the session. Never paste private keys. Hostname verification remains on. Kerberos, OAuth and mutual TLS are unsupported.
 
 The server accepts only the printed loopback host and checks origins. Session changes use same-origin JSON POST requests with a session token. Credentials stay in process memory while connected. TopicTrail writes no credentials to browser storage, URLs or logs. The process owns one connection shared across its tabs. Use a trusted local machine and **Disconnect** when finished.
 
@@ -87,7 +87,7 @@ TopicTrail caches checks in the running process until **Refresh** or **Disconnec
 
 ## Kafka on OpenShift
 
-**Documentation only.** This candidate has been tested on a disposable Kafka broker. It has not been tested against OpenShift, Strimzi or Red Hat AMQ Streams.
+**Documentation only.** The client has been tested on a disposable Kafka broker. It has not been tested against OpenShift, Strimzi or Red Hat AMQ Streams.
 
 For a Kafka test environment with an approved external Route listener, use the **Kafka bootstrap DNS name and port** supplied by the administrator. An example format is `kafka-bootstrap.example.invalid:443`. Enter it without an HTTPS prefix. With TLS passthrough the router uses the SNI hostname. Keep DNS names that match the certificates. The OpenShift console address and access token do not authenticate a Kafka client.
 

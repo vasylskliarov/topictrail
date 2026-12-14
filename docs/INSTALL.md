@@ -2,30 +2,32 @@
 
 You need a browser and permission to run a local program. The web UI is inside the executable. No installer, Go, Node.js, Java, Docker or browser extension is needed to try it.
 
-**0.1.0-rc.1 is under review.** There is no public download yet. For local review use the ZIP and `SHA256SUMS` supplied together in `bin/0.1.0-rc.1/`. After publication use only matching files from the same approved TopicTrail release. Do not use the source code ZIP as the executable.
+**0.1.0 is under review.** There is no public download yet. For local review use the ZIP and `SHA256SUMS` supplied together in `bin/0.1.0/`. After publication, choose the ZIP for your platform and its checksum list from the same version on the [TopicTrail releases page](https://github.com/vasylskliarov/topictrail/releases). Do not use the source code ZIP as the executable.
 
 ## Pick your file
 
-| Computer | End of ZIP name | Tested so far |
-| --- | --- | --- |
-| Windows 11, x64 processor | `windows-amd64.zip` | Built and inspected. User launch pending |
-| Mac with an Apple chip | `darwin-arm64.zip` | Development Mac |
-| Mac with an Intel processor | `darwin-amd64.zip` | Translation on Apple silicon |
-| Linux, x86_64 | `linux-amd64.zip` | Translated Linux container |
-| Linux, aarch64 | `linux-arm64.zip` | Linux container |
+| Computer | ZIP for 0.1.0 |
+| --- | --- |
+| Windows x64 | `topictrail-0.1.0-windows-amd64.zip` |
+| Mac with an Apple chip | `topictrail-0.1.0-darwin-arm64.zip` |
+| Mac with an Intel processor | `topictrail-0.1.0-darwin-amd64.zip` |
+| Linux, x86_64 | `topictrail-0.1.0-linux-amd64.zip` |
+| Linux, aarch64 | `topictrail-0.1.0-linux-arm64.zip` |
+
+All five targets ran in [hosted CI for the previous release candidate](https://github.com/vasylskliarov/topictrail/actions/runs/49243366630). That Windows check used Windows Server. Windows 11 desktop launch, Standard User permissions, UAC prompts and endpoint policies still require separate verification.
 
 Check **System → About** on Windows, **About This Mac** on macOS or `uname -m` on Linux. See the [verification record](RELEASE.md) before relying on a platform.
 
 ## Verify and open
 
-Use an approved user folder. Compare the full SHA-256 of the **ZIP** against its line in a trusted `SHA256SUMS`. Stop if the name or hash differs. A hash checks the bytes against that reference. This candidate lacks publisher signing and macOS notarization. If execution is blocked, keep protections enabled and send the version, source and hash to IT.
+Use an approved user folder. Compare the full SHA-256 of the **ZIP** against its line in a trusted `SHA256SUMS`. Stop if the name or hash differs. A hash checks the bytes against that reference. This build lacks publisher signing and macOS notarization. If execution is blocked, keep protections enabled and send the version, source and hash to IT.
 
 ### Windows x64
 
 In File Explorer open the folder containing the ZIP. Choose **Open in Terminal** and run in PowerShell.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\topictrail-0.1.0-rc.1-windows-amd64.zip
+Get-FileHash -Algorithm SHA256 .\topictrail-0.1.0-windows-amd64.zip
 ```
 
 After verifying the hash, choose **Extract All** and open the extracted folder. Double-click **topictrail.exe** and choose **Try demo**. For a manual browser launch, open PowerShell in that extracted folder and run
@@ -41,7 +43,7 @@ The packaged Windows executable requests the current user's privileges. Standard
 In Terminal, change to the ZIP folder. For Apple silicon use
 
 ```sh
-shasum -a 256 topictrail-0.1.0-rc.1-darwin-arm64.zip
+shasum -a 256 topictrail-0.1.0-darwin-arm64.zip
 ```
 
 For an Intel Mac replace `arm64` with `amd64`. After checking the hash, extract into a new folder with Archive Utility. In Terminal, change to the folder containing `topictrail` and run `./topictrail --demo`.
@@ -51,7 +53,7 @@ For an Intel Mac replace `arm64` with `amd64`. After checking the hash, extract 
 In the ZIP folder, for x86_64 use
 
 ```sh
-sha256sum topictrail-0.1.0-rc.1-linux-amd64.zip
+sha256sum topictrail-0.1.0-linux-amd64.zip
 ```
 
 For aarch64 replace `amd64` with `arm64`. After checking the hash, extract into an approved folder with your archive manager. In a terminal there, run `./topictrail --demo`. If the desktop has no default URL handler, use the printed URL.

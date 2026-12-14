@@ -15,9 +15,15 @@ import zipfile
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument("directory", type=Path, help="directory with SHA256SUMS and candidate ZIPs")
+parser.add_argument("directory", type=Path, help="directory with SHA256SUMS and release ZIPs")
 parser.add_argument("--browser", action="store_true", help="also run the Chrome demo suite")
+parser.add_argument("--expected-sid", help="require a separate non-admin Windows user and verify the child token")
 args = parser.parse_args()
+if args.expected_sid is not None:
+    from windows_token import verify
+    verify(args.expected_sid)
+    # The opt-in job stages this script under a random directory in Public.
+    tempfile.tempdir = str(root.parent / "Documents")
 system = platform.system().lower()
 cpu = {"x86_64": "amd64", "amd64": "amd64", "arm64": "arm64", "aarch64": "arm64"}[platform.machine().lower()]
 target = f"{system}-{cpu}"
@@ -51,6 +57,8 @@ with tempfile.TemporaryDirectory(prefix="TopicTrail test ") as folder:
         raise ValueError("Missing license notices")
     proc = sp.Popen([exe, "--demo", "--no-browser"], cwd=work, env=env, stdout=sp.PIPE)
     try:
+        if args.expected_sid is not None:
+            verify(args.expected_sid, proc.pid)
         first_line = queue.Queue()
         threading.Thread(target=lambda: first_line.put(proc.stdout.readline()), daemon=True).start()
         found = re.search(rb"http://127\.0\.0\.1:(\d+)", first_line.get(timeout=15))

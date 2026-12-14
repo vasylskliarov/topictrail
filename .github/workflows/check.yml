@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      standard_user:
+        description: Run an additional Windows Server test with a temporary non-admin user
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -78,3 +83,25 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify checksum, launch native executable and exercise demo
         run: python scripts/smoke.py bin/packages ${{ matrix.os != 'ubuntu-24.04-arm' && '--browser' || '' }}
+
+  windows-standard-user:
+    if: github.event_name == 'workflow_dispatch' && inputs.standard_user && github.repository == 'vasylskliarov/topictrail'
+    needs: test
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: candidate-packages
+          path: bin/packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the separate user and application tokens and exercise the packaged demo
+        env:
+          TT_RUNNER_TYPE: ${{ runner.environment }}
+        shell: powershell
+        run: ./scripts/windows-user.ps1

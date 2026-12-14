@@ -27,7 +27,7 @@ var license string
 //go:embed THIRD_PARTY_NOTICES.txt
 var notices string
 
-const version = "0.1.0-rc.1"
+const version = "0.1.0"
 
 type snapshot struct {
 	Status     status      `json:"status,omitempty"`
