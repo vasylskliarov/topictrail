@@ -4,21 +4,15 @@ Created by [**Vasyl Skliarov**](https://github.com/vasylskliarov) · [LinkedIn](
 
 Find which Kafka consumer groups are linked to a topic, distinguish active assignments from historical commits, and inspect partition lag. TopicTrail serves a local browser interface from one Go executable. It reads metadata and offsets without joining groups, fetching message payloads or changing the cluster.
 
-**0.1.0 is under review.** Use synthetic data or a disposable test broker. See [verification and platform limits](docs/RELEASE.md).
+[Download v0.1.0](https://github.com/vasylskliarov/topictrail/releases/tag/v0.1.0) or [try the synthetic demo](https://vasylskliarov.github.io/topictrail/#demo). See [verification and platform limits](docs/RELEASE.md#platform-checks).
 
 ## Run without developer tools
 
-[Choose the right ZIP, verify SHA-256 and open the app](docs/INSTALL.md). Each platform ZIP contains a single executable. After extraction, use **Try demo** or launch with `--demo`. There is no public binary release yet.
+[Choose your ZIP and verify its SHA-256](docs/INSTALL.md) before extracting the single executable. The executables have no publisher signature. The macOS builds are not notarized.
 
 ## Try it offline
 
-From a built checkout on the development Mac, run
-
-```sh
-./bin/topictrail --demo
-```
-
-Open the printed loopback URL if the default browser does not open. Add `--no-browser` to skip automatic opening. Press Ctrl+C to stop. For an extracted build use `./topictrail --demo` from the extracted folder.
+From the extracted folder run `.\topictrail.exe --demo` in Windows PowerShell or `./topictrail --demo` on macOS or Linux. If the browser does not open, use the printed loopback URL. Keep the terminal open and press Ctrl+C to stop.
 
 Search for `orders.created` and pick **billing-service**. Partition 3 has a lag of **8,420 offsets**. Partition 7 has an assignment but no commit. Switch to **warehouse-sync** for historical commits or **audit-export** for unknown membership. Select the linked name next to **Partition lag** to navigate in reverse.
 
@@ -28,11 +22,11 @@ Search for `orders.created` and pick **billing-service**. Partition 3 has a lag 
 
 ## Connect to a test broker
 
-Start `./bin/topictrail` without the demo flag, enter bootstrap brokers and select the matching listener security mode. The local plaintext mode is restricted to loopback. The [walkthrough](docs/GETTING_STARTED.md#try-a-disposable-kafka-broker) includes a reproducible broker fixture, tested TLS/SASL options, required permissions and a field guide.
+Start the executable without `--demo`, enter bootstrap brokers and select the matching listener security mode. The local plaintext mode is restricted to loopback. The [walkthrough](docs/GETTING_STARTED.md#try-a-disposable-kafka-broker) includes a reproducible broker fixture, tested TLS/SASL options, required permissions and a field guide.
 
 For large catalogs, search all visible names locally. Choose a group to inspect it directly, or use **Check next 250** to extend the topic links. The counter shows how many visible groups have been checked. See [large catalog navigation](docs/GETTING_STARTED.md#find-a-group-in-a-large-catalog) and [OpenShift listener notes](docs/GETTING_STARTED.md#kafka-on-openshift).
 
-The viewer shows only visible relationships. Assignment alone cannot confirm message processing. Lag is a distance in offsets. Missing data stays separate from zero.
+Production deployments and OpenShift have not been tested. The viewer shows only visible relationships. Assignment alone cannot confirm message processing. Lag is a distance in offsets. Missing data stays separate from zero.
 
 ## Build from source
 

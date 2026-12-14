@@ -2,18 +2,12 @@
 
 TopicTrail is a local, read-only Kafka explorer by [Vasyl Skliarov](https://github.com/vasylskliarov). This build is for evaluation on disposable test data. It has no installer, external web assets, account, or browser extension.
 
-New to command-line tools? [Start with the ZIP instructions](INSTALL.md).
+[Download v0.1.0](https://github.com/vasylskliarov/topictrail/releases/tag/v0.1.0) and [verify the ZIP for your platform](INSTALL.md).
 
 ## Start with synthetic data
 
-1. If you have the source checkout, run `make build` in the project directory. Development prerequisites are in the [README](../README.md). If you have a verified local ZIP, extract the single executable into a user directory where running it is permitted.
-2. From the project root on the tested Apple silicon development Mac, run the following command.
-
-   ```sh
-   ./bin/topictrail --demo
-   ```
-
-   For the extracted file, run `./topictrail --demo` in its folder. The app prints an HTTP address on `127.0.0.1` with a free port and attempts to open the browser. Add `--no-browser` to open the URL yourself. Keep the terminal open.
+1. Extract the verified ZIP to a folder where you have permission to run programs. In that folder, run `.\topictrail.exe --demo` in Windows PowerShell or `./topictrail --demo` on macOS or Linux. If you prefer a [source build](../README.md#build-from-source), run `./bin/topictrail --demo` from the project root after building.
+2. Keep the terminal open. TopicTrail prints a loopback address on `127.0.0.1` and tries to open your browser. To open the URL yourself, add `--no-browser` to the command.
 3. Press `/`, type `orders.created` and press Enter. Pick **billing-service**. On partition 3, 126,840 minus 118,420 gives **8,420 offsets** of lag. On partition 7 a member holds the partition, but no commit is available.
 4. Select **warehouse-sync** for stored offsets or **audit-export** for incomplete visibility. The link next to **Partition lag** switches to the group view. Select the topic link to return. Column headings sort the table. Missing values stay last.
 5. Use **Disconnect** to clear the active session or press Ctrl+C to stop the executable. Closing the browser tab alone leaves the local process and session running.
@@ -28,7 +22,7 @@ For maintainers on macOS or Linux with JDK 21, Python 3.9+, curl and tar, the fo
 make fixture
 ```
 
-Wait for **Disposable broker ready** and copy the printed `127.0.0.1:PORT` address. In a second terminal in the project root, run
+Wait for **Disposable broker ready** and copy the printed `127.0.0.1:PORT` address. In a second terminal, start the extracted executable with `--no-browser` and omit `--demo`. If you [built from source](../README.md#build-from-source), run this command from the project root instead.
 
 ```sh
 ./bin/topictrail --no-browser

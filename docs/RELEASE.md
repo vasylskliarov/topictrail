@@ -1,26 +1,32 @@
 # TopicTrail 0.1.0
 
-Prepared for review by [Vasyl Skliarov](https://github.com/vasylskliarov) · [Development contact](mailto:skliarov.dev@gmail.com) · [Apache-2.0](../LICENSE)
+Created by [Vasyl Skliarov](https://github.com/vasylskliarov) · [Development contact](mailto:skliarov.dev@gmail.com) · [Apache-2.0](../LICENSE)
 
-Version 0.1.0 is under review. No binaries have been published for this version. Use the [first-run guide](GETTING_STARTED.md) with the local files. The design requires no installer or administrator privileges where the organization permits execution. Platform acceptance is still open.
+[Download v0.1.0](https://github.com/vasylskliarov/topictrail/releases/tag/v0.1.0), [verify the ZIP](INSTALL.md) and follow the [first-run guide](GETTING_STARTED.md).
 
-## Evidence by version
+## Published files
 
-[GitHub Actions run 49243366630](https://github.com/vasylskliarov/topictrail/actions/runs/49243366630) passed all six jobs for the release candidate in [PR #1](https://github.com/vasylskliarov/topictrail/pull/1) at `557b5f5`. The native jobs launched the packaged demo on Windows Server 2025 x64, macOS 15 ARM64 and Intel, and Ubuntu 24.04 ARM64 and x64. The Windows runner used its normal account.
+[GitHub Actions run 49247279357](https://github.com/vasylskliarov/topictrail/actions/runs/49247279357) passed the test job and all five native ZIP jobs for [PR #1](https://github.com/vasylskliarov/topictrail/pull/1). The [v0.1.0 tag](https://github.com/vasylskliarov/topictrail/tree/v0.1.0) points to `9570228`. The temporary merge commit tested by CI had the same source tree.
 
-The new 0.1.0 ZIPs have different bytes and checksums. Local verification covered all archive names and hashes and the extracted Apple silicon demo in Chrome. Repeat hosted CI on the final revision before distributing it. The Kafka, scale and desktop observations below describe the earlier candidate. No production workloads or OpenShift deployments were tested.
+We downloaded all five ZIPs and [SHA256SUMS](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/SHA256SUMS) from the public release. All six files matched their counterparts in the CI artifact byte for byte. The SHA-256 of `SHA256SUMS` itself is `d9a4b2bc9a23b0406c4353c241e98054b197f6e0dc52954a3c59760774b4042a`.
 
-## Local platform checks during candidate preparation
+For a single ZIP, follow the [installation instructions](INSTALL.md#verify-and-open). To verify the complete set, put the five ZIPs and `SHA256SUMS` in one folder. In that folder run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. All five filenames must report `OK`. The archives are unsigned. The executables have no publisher signature, and the macOS builds are not notarized.
 
-| Archive target | Executed checks | Pending |
+## Platform checks
+
+Each hosted job verified the matching ZIP’s SHA-256, extracted the executable, checked its version and exercised the synthetic demo over loopback HTTP with `--demo --no-browser`. The Chrome tests opened the printed URL. The Apple silicon job passed on retry after a runner capacity delay.
+
+| ZIP target | Hosted runner | Verified in v0.1.0 |
 | --- | --- | --- |
-| Windows x64 | ZIP, build metadata, embedded `asInvoker` manifest and digest inspected | Actual Windows 11 Standard User launch, browser and shutdown |
-| macOS Apple silicon | Extracted file on a macOS 27.3 development Mac, native Chrome demo and disposable Kafka tests, denied loopback bind | Clean Mac with a standard account and normal download controls |
-| macOS Intel | Extracted Intel file under Rosetta on the same Mac, Chrome demo and shutdown | Clean Intel Mac |
-| Linux ARM64 | Extracted file in an isolated Linux container running as UID 65534 | Clean native desktop and browser |
-| Linux x64 | Same container check with x64 translation on an ARM64 host | Native x64 desktop and browser |
+| Windows x64 | Windows Server 2025 | HTTP and Chrome under the runner account. The runner terminated the process for cleanup. |
+| macOS Apple silicon | macOS 15 ARM64 | HTTP, Chrome and clean SIGTERM exit |
+| macOS Intel | macOS 15 x64 | HTTP, Chrome and clean SIGTERM exit |
+| Linux x64 | Ubuntu 24.04 x64 | HTTP, Chrome and clean SIGTERM exit |
+| Linux ARM64 | Ubuntu 24.04 ARM64 | HTTP and clean SIGTERM exit. No browser test. |
 
-Chrome checks launch from an empty working directory with an empty PATH and `--no-browser`, open the printed address, inspect the embedded UI, send an interrupt and verify a clean exit and an empty directory. Automatic opening was also observed in the system Chrome browser on the development Mac during RC preparation. Linux containers check the HTTP assets, catalog, partition response and interrupt handling on a read-only filesystem with no external network. No clean desktop OS has passed acceptance yet.
+The release run skipped the optional Windows Server non-admin job. Windows 11 Standard User, SmartScreen, UAC, interactive shutdown and endpoint policies remain unverified. We have not tested clean desktop installations, production workloads or OpenShift.
+
+During candidate preparation, local checks also covered the Windows `asInvoker` manifest, an Apple silicon development Mac with automatic browser launch and a denied loopback bind, the Intel ZIP under Rosetta, and both Linux ZIPs in isolated containers as UID 65534. The x64 container used translation on an ARM64 host. The local timings below come from that earlier testing.
 
 ## Kafka and read-only evidence
 
@@ -73,9 +79,9 @@ shasum -a 256 -c SHA256SUMS
 
 On Linux use `sha256sum -c SHA256SUMS`. For the optional container tests run `make smoke-linux DOCKER_SOCKET="$HOME/.docker/run/docker.sock"` from the project root with a local Docker socket and both CPU targets available. This imports temporary images containing only the extracted executable and a small HTTP test probe. Each test removes its container and image. Docker and Java are test dependencies only.
 
-Each ZIP contains a single executable with the UI, license and [third-party notices](../THIRD_PARTY_NOTICES.txt) embedded. Use `--version` and `--licenses` to inspect it. The build disables CGO and VCS stamping, trims paths, clears the build ID and normalizes ZIP metadata. Two local builds produced matching SHA-256 lists. Cross-host reproducibility remains unverified. The Windows PE resource tree contains the expected application manifest (RT_MANIFEST, ID 1) and its static import table listed only kernel32.dll. Windows has no publisher signature. macOS has no Developer ID signature or notarization. A checksum verifies integrity against a trusted reference and does not establish authorship on its own.
+Each ZIP contains a single executable with the UI, license and [third-party notices](../THIRD_PARTY_NOTICES.txt) embedded. Use `--version` and `--licenses` to inspect it. The build disables CGO and VCS stamping, trims paths, clears the build ID and normalizes ZIP metadata. Two local builds produced matching SHA-256 lists. The local build and the release CI run also produced identical ZIPs. Other toolchains and build environments remain unverified. The Windows PE resource tree contains the expected application manifest (RT_MANIFEST, ID 1) and its static import table listed only kernel32.dll. Windows has no publisher signature. macOS has no Developer ID signature or notarization. A checksum verifies integrity against a trusted reference and does not establish authorship on its own.
 
-The [CI workflow](../.github/workflows/check.yml) builds on Ubuntu and passes the verified ZIPs through a one-day workflow artifact to Windows Server x64, both macOS CPUs and both Linux CPUs. Each native job checks SHA-256 and version, starts the matching executable, requests embedded UI files and checks the demo through loopback HTTP. All except Linux ARM64 also run Chrome. Windows runner process termination is test cleanup only. A hosted Windows job cannot establish Windows 11 Standard User, UAC, double-click or endpoint policy behavior. The workflow has read-only repository permissions and no release or deployment job. The run linked above covers the previous candidate only.
+The [CI workflow](../.github/workflows/check.yml) builds on Ubuntu. GitHub Actions keeps the artifact shared by the five platform jobs for one day. It has read-only repository permissions and no release or deployment job.
 
 For a local repeat on a matching computer use `python3 scripts/smoke.py bin/0.1.0`. Add `--browser` with the Node test dependencies and Chrome installed. Use `make source` for a checksummed source ZIP containing the application, tests, project documentation, licenses and workflow. The build excludes generated JS, local caches, binaries, the separate website and launch drafts.
 
@@ -85,7 +91,7 @@ In **TopicTrail checks → Run workflow**, choose the reviewed revision and enab
 
 The runner creates a temporary local Users account with a random password held in memory. No repository secrets, administrator membership for the test account, policy changes or elevation prompts are requested. The probe verifies the expected SID, rejects administrator membership and checks that both the probe and the application have a non-elevated token with no linked token. It checks SHA-256, extracts the ZIP, runs the demo and verifies the embedded UI and partition results over loopback. The account is removed on exit. Setup or identity failures fail the optional job.
 
-This additional job has not run yet. Even a pass covers a server process with manual URL access only. Windows 11 desktop, SmartScreen, UAC, browser launch and interactive shutdown remain separate checks.
+Even a successful run would cover only a Windows Server process with manual URL access. Desktop testing is separate.
 
 ## Clean-machine acceptance
 

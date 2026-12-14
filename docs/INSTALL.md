@@ -2,25 +2,25 @@
 
 You need a browser and permission to run a local program. The web UI is inside the executable. No installer, Go, Node.js, Java, Docker or browser extension is needed to try it.
 
-**0.1.0 is under review.** There is no public download yet. For local review use the ZIP and `SHA256SUMS` supplied together in `bin/0.1.0/`. After publication, choose the ZIP for your platform and its checksum list from the same version on the [TopicTrail releases page](https://github.com/vasylskliarov/topictrail/releases). Do not use the source code ZIP as the executable.
+Download your platform ZIP from [TopicTrail v0.1.0](https://github.com/vasylskliarov/topictrail/releases/tag/v0.1.0) and the matching [SHA256SUMS](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/SHA256SUMS). GitHub’s source archives require a separate build.
 
 ## Pick your file
 
 | Computer | ZIP for 0.1.0 |
 | --- | --- |
-| Windows x64 | `topictrail-0.1.0-windows-amd64.zip` |
-| Mac with an Apple chip | `topictrail-0.1.0-darwin-arm64.zip` |
-| Mac with an Intel processor | `topictrail-0.1.0-darwin-amd64.zip` |
-| Linux, x86_64 | `topictrail-0.1.0-linux-amd64.zip` |
-| Linux, aarch64 | `topictrail-0.1.0-linux-arm64.zip` |
+| Windows x64 | [`topictrail-0.1.0-windows-amd64.zip`](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-windows-amd64.zip) |
+| Mac with an Apple chip | [`topictrail-0.1.0-darwin-arm64.zip`](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-darwin-arm64.zip) |
+| Mac with an Intel processor | [`topictrail-0.1.0-darwin-amd64.zip`](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-darwin-amd64.zip) |
+| Linux, x86_64 | [`topictrail-0.1.0-linux-amd64.zip`](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-linux-amd64.zip) |
+| Linux, aarch64 | [`topictrail-0.1.0-linux-arm64.zip`](https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-linux-arm64.zip) |
 
-All five targets ran in [hosted CI for the previous release candidate](https://github.com/vasylskliarov/topictrail/actions/runs/49243366630). That Windows check used Windows Server. Windows 11 desktop launch, Standard User permissions, UAC prompts and endpoint policies still require separate verification.
+Check **System → About** on Windows, **About This Mac** on macOS or `uname -m` on Linux.
 
-Check **System → About** on Windows, **About This Mac** on macOS or `uname -m` on Linux. See the [verification record](RELEASE.md) before relying on a platform.
+All five ZIPs ran in [hosted CI](https://github.com/vasylskliarov/topictrail/actions/runs/49247279357). Windows coverage is limited to Windows Server 2025 under the runner account. Windows 11 Standard User, SmartScreen and UAC remain unverified. See the [platform checks](RELEASE.md#platform-checks) for exact coverage.
 
 ## Verify and open
 
-Use an approved user folder. Compare the full SHA-256 of the **ZIP** against its line in a trusted `SHA256SUMS`. Stop if the name or hash differs. A hash checks the bytes against that reference. This build lacks publisher signing and macOS notarization. If execution is blocked, keep protections enabled and send the version, source and hash to IT.
+Use an approved user folder. Compare the full SHA-256 of the **ZIP** against its line in a trusted `SHA256SUMS`. Stop if the name or hash differs. A hash checks the bytes against that reference. The ZIPs are unsigned. The executables have no publisher signature and the macOS builds are not notarized. If execution is blocked, keep protections enabled and send the version, source and hash to IT.
 
 ### Windows x64
 
@@ -30,13 +30,13 @@ In File Explorer open the folder containing the ZIP. Choose **Open in Terminal**
 Get-FileHash -Algorithm SHA256 .\topictrail-0.1.0-windows-amd64.zip
 ```
 
-After verifying the hash, choose **Extract All** and open the extracted folder. Double-click **topictrail.exe** and choose **Try demo**. For a manual browser launch, open PowerShell in that extracted folder and run
+After verifying the hash, choose **Extract All**. Open PowerShell in the extracted folder and run
 
 ```powershell
-.\topictrail.exe --demo --no-browser
+.\topictrail.exe --demo
 ```
 
-The packaged Windows executable requests the current user's privileges. Standard User acceptance on Windows 11 is still pending.
+Append `--no-browser` to open the printed address yourself.
 
 ### macOS
 
