@@ -1,5 +1,7 @@
 # TopicTrail
 
+Created by [**Vasyl Skliarov**](https://github.com/vasylskliarov) · [LinkedIn](https://www.linkedin.com/in/skliarov/) · [X](https://x.com/VasylSkliarov) · [Dev email](mailto:skliarov.dev@gmail.com)
+
 A portable, read-only Kafka explorer for topics, consumer groups, and active partition assignments.
 
 **Status:** project setup. There is no runnable build yet.
