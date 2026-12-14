@@ -338,3 +338,33 @@ video, #media img { max-height: 72dvh; object-fit: contain; }
   .prose p { font-size: 16px; }
   .prose h1 { overflow-wrap: anywhere; }
 }
+
+.downloads { display: grid; grid-template-columns: 4fr 5fr; gap: 8%; }
+.downloads h2 { margin: 18px 0; }
+.downloads strong { font-weight: 580; color: var(--paper); }
+.downloads p { font-size: 16px; line-height: 1.65; }
+.release-links, .packages > div, .packages div a { display: flex; align-items: center; }
+.release-links { gap: 12px 22px; margin-top: 24px; flex-wrap: wrap; font-size: 14px; }
+.release-links a { color: var(--mint); text-underline-offset: 4px; }
+.release-links a:hover { text-decoration: underline; }
+.packages > div { gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.packages > div:first-child { padding-top: 0; }
+.packages span { margin-right: auto; }
+.packages strong { font-size: 19px; letter-spacing: -.03em; }
+.packages small, .packages p { display: block; font-size: 13px; line-height: 1.5; color: var(--dim); }
+.packages small { margin-top: 4px; }
+.packages p { margin-top: 18px; }
+.packages div a { gap: 9px; font-size: 14px; color: var(--mint); border: 1px solid #69f6cf59; padding: 11px 14px; border-radius: 9px; }
+.packages div a::after { content: "↓"; }
+.packages div a:hover { background: #69f6cf14; border-color: var(--mint); }
+@media (max-width: 1000px) {
+  .downloads { grid-template-columns: 1fr; gap: 36px; }
+  .packages > div { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .packages span { width: 100%; margin-bottom: 4px; }
+  .packages div a { min-height: 44px; }
+  .release-links { gap: 12px 18px; }
+  .downloads h2 { margin-bottom: 16px; }
+  .ctas { flex-wrap: wrap; }
+}

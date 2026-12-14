@@ -31,6 +31,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="#use-cases">Use cases</a>
         <a href="#states">Group states</a>
+        <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="try" href="#demo">Try the demo <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down-right"/></svg></a>
@@ -43,10 +44,10 @@
         <section class="pitch" aria-labelledby="headline">
           <div class="eyebrow">Kafka topic explorer</div>
           <h1 id="headline">See which <br class="wide">consumer groups <br class="wide">are attached to <br class="wide">a <em>Kafka topic.</em></h1>
-          <p>Explore assignments, stored offsets and partition lag in a synthetic demo. No cluster required.</p>
+          <p>Try the synthetic example here. Use the local read-only app to inspect assignments, stored offsets and lag on an approved Kafka broker.</p>
           <div class="ctas">
             <button class="primary watch" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Watch 13-second demo</button>
-            <a class="quiet" href="#states">How it works <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down"/></svg></a>
+            <a class="quiet" href="#download">Download <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down"/></svg></a>
           </div>
         </section>
         <section id="demo" aria-labelledby="demo-heading" tabindex="-1">
@@ -82,6 +83,29 @@
         </section>
       </div>
     </div>
+    <section class="wrap section downloads" id="download" aria-labelledby="download-title">
+      <div>
+        <div class="eyebrow">TopicTrail v0.1.0 · Portable ZIPs</div>
+        <h2 id="download-title">Run TopicTrail locally.</h2>
+        <p>Verify the ZIP and extract one executable. Choose <strong>Try demo</strong> to explore offline, or connect to an approved Kafka test broker from your computer. The browser UI is built in.</p>
+        <div class="release-links">
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/SHA256SUMS">SHA-256 checksums</a>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/tag/v0.1.0">Quickstart</a>
+          <a href="https://github.com/vasylskliarov/topictrail/tree/v0.1.0">Source</a>
+        </div>
+      </div>
+      <div class="packages">
+        <div><span><strong>Windows</strong><small>Windows Server CI · Windows 11 Standard User unverified</small></span>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-windows-amd64.zip" aria-label="Download Windows x64 ZIP">x64</a></div>
+        <div><span><strong>macOS</strong><small>Apple silicon and Intel</small></span>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-darwin-arm64.zip" aria-label="Download macOS Apple silicon ZIP">Apple silicon</a>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-darwin-amd64.zip" aria-label="Download macOS Intel ZIP">Intel</a></div>
+        <div><span><strong>Linux</strong><small>Ubuntu CI · Desktop launch unverified</small></span>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-linux-amd64.zip" aria-label="Download Linux x64 ZIP">x64</a>
+          <a href="https://github.com/vasylskliarov/topictrail/releases/download/v0.1.0/topictrail-0.1.0-linux-arm64.zip" aria-label="Download Linux ARM64 ZIP">ARM64</a></div>
+        <p>All five ZIPs ran in <a href="https://github.com/vasylskliarov/topictrail/actions/runs/49247279357">v0.1.0 CI</a>. No publisher signature or macOS notarization. Run only where permitted.</p>
+      </div>
+    </section>
     <section class="wrap section" id="use-cases">
       <div class="eyebrow">Use cases</div>
       <h2>Questions a snapshot can answer</h2>
@@ -135,7 +159,7 @@
       <div>
         <details>
           <summary>Does this demo connect to my Kafka cluster?</summary>
-          <p>No. The interactive example and the recording use synthetic data. The preview has no broker connection form, account or credentials.</p>
+          <p>No. The interactive example and the recording use synthetic data. Only the local app connects to Kafka. This website never asks for broker credentials.</p>
         </details>
         <details>
           <summary>Does an empty group list mean nobody is reading?</summary>
@@ -146,8 +170,12 @@
           <p>Subtract the committed offset from the log end when both are available and the commit is within the retained range. A zero means the offsets match. Missing or invalid readings have separate labels. Offset distance alone cannot establish a message count or a processing rate.</p>
         </details>
         <details>
-          <summary>Can I download TopicTrail?</summary>
-          <p>There’s no public release yet. Try the <a href="#demo">interactive demo</a> or watch the <button class="watch" aria-haspopup="dialog">recording</button> of the local build. Follow development in the <a href="https://github.com/vasylskliarov/topictrail">GitHub repository</a>.</p>
+          <summary>Which Kafka connections can I use?</summary>
+          <p>Verified TLS, SASL/PLAIN and both SCRAM-SHA-256 and SCRAM-SHA-512 over TLS were tested on a disposable Kafka 4.2.2 broker. Plaintext works on loopback only. Mutual TLS, OAuth and Kerberos are unsupported.</p>
+        </details>
+        <details>
+          <summary>How does the client handle a large group list?</summary>
+          <p>Search the visible names locally and choose one group to inspect it. To find links for a topic, check up to 250 additional groups at a time. The count shows how much has been checked. Permissions may hide other groups.</p>
         </details>
       </div>
     </section>
