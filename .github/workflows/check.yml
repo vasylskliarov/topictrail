@@ -1,0 +1,80 @@
+name: TopicTrail checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: google-chrome --version
+      - name: Format, vet, unit, race and offline browser checks
+        run: make check
+      - name: Large catalog and narrow screen checks
+        run: make scale
+      - name: Build and inspect all ZIPs, then exercise the native one against disposable Kafka
+        run: make verify-package
+      - name: Check for unexpected dependency file changes
+        run: git diff --exit-code -- go.mod go.sum package-lock.json
+      - name: Locate the verified version
+        id: candidate
+        run: echo "version=$(./bin/topictrail --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - name: Pass the exact tested ZIPs to this run's platform jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: candidate-packages
+          path: bin/${{ steps.candidate.outputs.version }}/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  native:
+    needs: test
+    name: Run extracted ZIP on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: candidate-packages
+          path: bin/packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: matrix.os != 'ubuntu-24.04-arm'
+        with:
+          node-version: '22'
+      - if: matrix.os != 'ubuntu-24.04-arm'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify checksum, launch native executable and exercise demo
+        run: python scripts/smoke.py bin/packages ${{ matrix.os != 'ubuntu-24.04-arm' && '--browser' || '' }}
