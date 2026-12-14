@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0c14">
+  <title>TopicTrail — Explore Kafka topics, consumer groups and partition lag</title>
+  <meta name="description" content="Follow a Kafka topic to its consumer groups and partition lag. Try a synthetic example, compare assignments with stored offsets and watch the 13-second demo.">
+  <meta name="author" content="Vasyl Skliarov">
+  <link rel="canonical" href="https://vasylskliarov.github.io/topictrail/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TopicTrail">
+  <meta property="og:title" content="Which consumer groups are attached to a Kafka topic?">
+  <meta property="og:description" content="Explore assignments, stored offsets and partition lag in TopicTrail’s synthetic demo.">
+  <meta property="og:url" content="https://vasylskliarov.github.io/topictrail/">
+  <meta property="og:image" content="https://vasylskliarov.github.io/topictrail/assets/topictrail-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TopicTrail synthetic example linking orders.created to three consumer groups and eight partitions.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#demo">Skip to interactive demo</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img alt="" src="assets/mark.svg" width="35" height="35">TopicTrail</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#use-cases">Use cases</a>
+        <a href="#states">Group states</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="try" href="#demo">Try the demo <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down-right"/></svg></a>
+      <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap intro">
+        <section class="pitch" aria-labelledby="headline">
+          <div class="eyebrow">Kafka topic explorer</div>
+          <h1 id="headline">See which <br class="wide">consumer groups <br class="wide">are attached to <br class="wide">a <em>Kafka topic.</em></h1>
+          <p>Explore assignments, stored offsets and partition lag in a synthetic demo. No cluster required.</p>
+          <div class="ctas">
+            <button class="primary watch" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Watch 13-second demo</button>
+            <a class="quiet" href="#states">How it works <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down"/></svg></a>
+          </div>
+        </section>
+        <section id="demo" aria-labelledby="demo-heading" tabindex="-1">
+          <div class="demo-head">
+            <h2 id="demo-heading"><svg aria-hidden="true"><use href="assets/icons.svg#mouse-pointer-2"/></svg>Interactive demo</h2>
+            <span class="synthetic"><svg aria-hidden="true"><use href="assets/icons.svg#flask-conical"/></svg>Synthetic data</span>
+          </div>
+          <div class="map">
+            <label class="topic">
+              <svg aria-hidden="true"><use href="assets/icons.svg#layers"/></svg>
+              <select id="topic" aria-label="Kafka topic">
+                <option>orders.created</option>
+                <option>payments.events</option>
+                <option>inventory.changes</option>
+              </select>
+              <svg aria-hidden="true"><use href="assets/icons.svg#chevron-down"/></svg>
+            </label>
+            <svg class="wires" id="branches" aria-hidden="true"></svg>
+            <div class="groups" role="group" aria-label="Consumer groups"></div>
+            <svg class="wires" id="routes" aria-hidden="true"></svg>
+            <div class="parts" role="group" aria-label="Partitions"></div>
+            <noscript>Enable JavaScript to change the selection. The default synthetic example is shown below.</noscript>
+          </div>
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <div class="reading-title"><span id="part-title"></span><span id="member"></span></div>
+            <dl>
+              <div><dt>Committed offset</dt><dd id="commit"></dd></div>
+              <div><dt>Log end</dt><dd id="end"></dd></div>
+              <div><dt>Lag <span>(offsets)</span></dt><dd id="lag"></dd></div>
+            </dl>
+            <p id="hint"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="wrap section" id="use-cases">
+      <div class="eyebrow">Use cases</div>
+      <h2>Questions a snapshot can answer</h2>
+      <div class="cases">
+        <article>
+          <svg aria-hidden="true"><use href="assets/icons.svg#git-branch"/></svg>
+          <h3>Which groups are connected?</h3>
+          <p>Start with <code>orders.created</code>. Pick one of its three known groups to see the evidence behind the link.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true"><use href="assets/icons.svg#chart-no-axes-column"/></svg>
+          <h3>Where is lag highest?</h3>
+          <p>Compare the eight partitions for <code>billing-service</code>. Partition 3 stands out with a gap of 8,420 offsets.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true"><use href="assets/icons.svg#scan-search"/></svg>
+          <h3>What’s missing?</h3>
+          <p>Look at partition 7. A member holds it, but there’s no commit yet. The lag stays unavailable until both offsets are known.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap section" id="states">
+      <div class="eyebrow">Group states</div>
+      <h2>One topic, three different signals</h2>
+      <div class="evidence">
+        <figure>
+          <button class="still" aria-label="Enlarge the TopicTrail screenshot" aria-haspopup="dialog">
+            <img src="assets/topictrail.png" width="1280" height="720" loading="lazy" alt="TopicTrail showing orders.created with billing-service selected, three group states and lag for seven of eight partitions.">
+            <span><svg aria-hidden="true"><use href="assets/icons.svg#maximize-2"/></svg></span>
+          </button>
+          <figcaption>TopicTrail · Synthetic snapshot <button class="watch" aria-haspopup="dialog"><svg aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Watch demo</button></figcaption>
+        </figure>
+        <div class="explanations">
+          <article>
+            <h3><span class="status active">Assigned now</span></h3>
+            <p><code>billing-service</code> has a visible member on partition 3. An assignment alone cannot confirm that messages are being processed.</p>
+          </article>
+          <article>
+            <h3><span class="status stored"><svg aria-hidden="true"><use href="assets/icons.svg#history"/></svg>Stored offset only</span></h3>
+            <p><code>warehouse-sync</code> has a saved offset and no current assignment for this topic. The commit may be historical.</p>
+          </article>
+          <article>
+            <h3><span class="status unknown"><svg aria-hidden="true"><use href="assets/icons.svg#circle-help"/></svg>Unknown</span></h3>
+            <p><code>audit-export</code> has a visible commit on partition 0, but the assignment list is hidden. You can’t tell whether a member holds it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section faq" id="faq">
+      <h2>FAQ</h2>
+      <div>
+        <details>
+          <summary>Does this demo connect to my Kafka cluster?</summary>
+          <p>No. The interactive example and the recording use synthetic data. The preview has no broker connection form, account or credentials.</p>
+        </details>
+        <details>
+          <summary>Does an empty group list mean nobody is reading?</summary>
+          <p>No. It means the available data shows no known group links. Limited visibility can hide readers.</p>
+        </details>
+        <details>
+          <summary>How is lag calculated?</summary>
+          <p>Subtract the committed offset from the log end when both are available and the commit is within the retained range. A zero means the offsets match. Missing or invalid readings have separate labels. Offset distance alone cannot establish a message count or a processing rate.</p>
+        </details>
+        <details>
+          <summary>Can I download TopicTrail?</summary>
+          <p>There’s no public release yet. Try the <a href="#demo">interactive demo</a> or watch the <button class="watch" aria-haspopup="dialog">recording</button> of the local build. Follow development in the <a href="https://github.com/vasylskliarov/topictrail">GitHub repository</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img alt="" src="assets/mark.svg" width="28" height="28">TopicTrail</a>
+      <div>Built by <a href="https://github.com/vasylskliarov">Vasyl Skliarov</a> <span>·</span> <a href="https://www.linkedin.com/in/skliarov/">LinkedIn</a> <span>·</span> <a href="https://x.com/VasylSkliarov">X</a> <span>·</span> <a href="mailto:skliarov.dev@gmail.com">Dev email</a></div>
+    </div>
+  </footer>
+  <dialog id="media" aria-labelledby="media-title">
+    <div class="demo-head">
+      <h2 id="media-title">TopicTrail · Synthetic data</h2>
+      <button aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="assets/icons.svg#x"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" poster="assets/topictrail.png" width="1280" height="720" aria-label="13-second silent walkthrough using synthetic data" aria-describedby="description">
+      <source src="assets/topictrail.webm" type="video/webm">
+      <a href="assets/topictrail.webm">Open the WebM recording</a>
+    </video>
+    <img src="assets/topictrail.png" alt="The orders.created snapshot in the local TopicTrail demo" width="1280" height="720" hidden>
+    <p id="description">The operator searches for orders.created, filters partitions with lag and missing data, compares three groups and returns from billing-service to the topic.</p>
+  </dialog>
+</body>
+</html>
